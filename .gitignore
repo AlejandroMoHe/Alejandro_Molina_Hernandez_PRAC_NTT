@@ -1,0 +1,47 @@
+# Dependencias
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Build / producción
+dist/
+build/
+.next/
+out/
+
+# Cobertura de tests
+coverage/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# IDEs / editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.temp
+.cache/
+
+# Configuración local opcional
+*.local
+
+# Archivos generados por herramientas de testing e2e
+playwright-report/
+test-results/
+
+# Archivos de lock (elige estrategia)
+# package-lock.json
+# yarn.lock
