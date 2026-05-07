@@ -1,16 +1,27 @@
 import unittest
-import sys
-import os
-
-# Permite importar app.js convertido a lógica equivalente en Python
-# Para este ejemplo se testea la lógica de saludo.
 
 
-def obtener_saludo(nombre=None):
+def obtener_saludo(nombre=None, idioma="es"):
+    saludos = {
+        "es": "Hola",
+        "en": "Hello",
+        "fr": "Bonjour"
+    }
+
+    base = saludos.get(idioma, "Hola")
+
     if nombre is None or nombre.strip() == "":
-        return "Hola, Mundo"
+        return f"{base}, Mundo" if idioma != "fr" else "Bonjour, le Monde"
 
-    return f"Hola, {nombre.strip()}"
+    nombre = nombre.strip()
+
+    if idioma == "fr":
+        return f"Bonjour, {nombre}"
+
+    if idioma == "en":
+        return f"Hello, {nombre}"
+
+    return f"Hola, {nombre}"
 
 
 class TestHolaMundo(unittest.TestCase):
@@ -46,6 +57,40 @@ class TestHolaMundo(unittest.TestCase):
         self.assertNotIn("<h1>", resultado)
         self.assertNotIn("{", resultado)
         self.assertNotIn("}", resultado)
+
+    # =========================
+    # RF6 - Selección de idioma
+    # =========================
+
+    def test_idioma_espanol(self):
+        self.assertEqual(
+            obtener_saludo(idioma="es"),
+            "Hola, Mundo"
+        )
+
+    def test_idioma_ingles(self):
+        self.assertEqual(
+            obtener_saludo(idioma="en"),
+            "Hello, World"
+        )
+
+    def test_idioma_frances(self):
+        self.assertEqual(
+            obtener_saludo(idioma="fr"),
+            "Bonjour, le Monde"
+        )
+
+    def test_idioma_ingles_con_nombre(self):
+        self.assertEqual(
+            obtener_saludo("Carlos", idioma="en"),
+            "Hello, Carlos"
+        )
+
+    def test_idioma_frances_con_nombre(self):
+        self.assertEqual(
+            obtener_saludo("Ana", idioma="fr"),
+            "Bonjour, Ana"
+        )
 
 
 if __name__ == "__main__":
