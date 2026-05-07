@@ -1,16 +1,18 @@
 {
   "name": "holamundo",
-  "version": "1.0.0",
-  "description": "Aplicación básica Hola Mundo en web",
+  "version": "1.1.0",
+  "description": "Aplicación básica Hola Mundo en web con soporte multidioma",
   "main": "app.js",
   "scripts": {
     "start": "npx serve .",
-    "test": "echo \"No hay tests JS configurados (se usan tests Python unittest)\" && exit 0"
+    "test": "echo \"Tests unitarios en Python (unittest). No hay tests JS\" && exit 0"
   },
   "keywords": [
     "hola mundo",
     "javascript",
-    "web"
+    "web",
+    "multilenguaje",
+    "i18n"
   ],
   "author": "",
   "license": "ISC",
