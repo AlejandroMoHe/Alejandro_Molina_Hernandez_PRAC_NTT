@@ -1,0 +1,20 @@
+{
+  "name": "holamundo",
+  "version": "1.0.0",
+  "description": "Aplicación básica Hola Mundo en web",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"No hay tests JS configurados (se usan tests Python unittest)\" && exit 0"
+  },
+  "keywords": [
+    "hola mundo",
+    "javascript",
+    "web"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
